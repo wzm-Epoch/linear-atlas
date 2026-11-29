@@ -85,7 +85,7 @@ h1, h2, h3, p { margin: 0; }
   max-width: calc(var(--page-width) + var(--edge) * 2); margin-inline: auto;
   padding: clamp(20px, 4vw, 54px) var(--edge) 24px;
 }
-#main, .lab, .reading, .chapter-index, .practice-group, .question-card { scroll-margin-top: var(--nav-clearance); }
+#main, .lab, .reading, .practice-group, .question-card { scroll-margin-top: var(--nav-clearance); }
 .hero { display: grid; grid-template-columns: minmax(0, .97fr) minmax(0, 1.03fr); gap: clamp(16px, 3vw, 32px); margin-bottom: 24px; }
 .hero-copy {
   align-self: center; padding: clamp(10px, 2.3vw, 29px) 0;
@@ -117,37 +117,6 @@ h1, h2, h3, p { margin: 0; }
 }
 .formula-motif i { position: absolute; right: -4%; bottom: -28%; display: block; width: 42%; aspect-ratio: 1; border: 1px solid #d8efb450; transform: rotate(-12deg) skew(-22deg); }
 .formula-motif i + i { right: 11%; bottom: -36%; border-color: #e1eac864; transform: none; }
-
-.chapter-index {
-  padding: clamp(16px, 2.3vw, 26px); margin-bottom: 22px; border: 1px solid #e3e1d1;
-  border-radius: var(--radius); background: radial-gradient(ellipse at 85% 100%, #f5efdb, transparent 62%), #faf7ed;
-}
-.chapter-index h2 { margin-bottom: 12px; font-size: 19px; }
-.chapter-index ol {
-  position: relative; display: grid; grid-template-columns: repeat(6,minmax(0,1fr));
-  list-style: none; margin: 0; padding: 2px 0 12px;
-}
-.chapter-index ol.seven-links { grid-template-columns: repeat(7,minmax(0,1fr)); }
-.chapter-index li { min-width: 0; position: relative; }
-.chapter-index li:nth-child(even) { transform: translateY(10px); }
-.chapter-index li:not(:last-child)::after {
-  content: ""; position: absolute; left: 50%; top: 23px; width: 100%;
-  border-top: 3px dotted #b9c8a9; transform-origin: left; transform: skewY(4deg); pointer-events: none;
-}
-.chapter-index li:nth-child(even)::after { transform: skewY(-4deg); }
-.chapter-index a {
-  position: relative; z-index: 1; display: grid; justify-items: center; align-content: start; gap: 8px;
-  padding: 0 4px; min-height: 64px; border-radius: 12px; text-align: center; text-decoration: none;
-  font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.35;
-}
-.chapter-index a span {
-  display: grid; place-items: center; width: 41px; height: 41px; border-radius: 50%;
-  border: 1px solid #ccd9be; color: var(--accent-dark); background: #e8efdc; font: 700 13px ui-monospace, monospace;
-  box-shadow: 0 0 0 4px #faf7ed;
-}
-.chapter-index li:last-child a span { background: #f0e6ca; border-color: #e1d1a6; color: #655421; }
-.chapter-index a:hover span, .chapter-index a:focus-visible span { color: #fff; background: var(--accent); border-color: var(--accent); }
-.chapter-index a:hover { color: var(--accent-dark); }
 
 .lab, .reading { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: 0 8px 22px #273a2208; }
 .lab { overflow: hidden; }
@@ -260,14 +229,6 @@ h1, h2, h3, p { margin: 0; }
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
 }
 .topic-actions .practice-link { margin-top: 0; }
-.reading .topic-list { display: grid; gap: 6px; padding: 0; list-style: none; }
-.topic-list a {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 2px 14px; padding: 10px 14px; border: 1px solid var(--line);
-  border-radius: 10px; text-decoration: none; font-weight: 650;
-}
-.topic-list a:hover { background: var(--mint); }
-.topic-list small { color: var(--muted); }
 .sample-experiment {
   margin-block: 12px; padding: clamp(10px, 2vw, 20px); border: 1px solid var(--line); border-radius: 12px;
   background: #f8f9f1;
@@ -464,12 +425,6 @@ h1, h2, h3, p { margin: 0; }
   .hero-actions { margin-top: 13px; }
   .hero-formula { min-height: 0; padding-block: 17px; }
   .hero-formula .katex-display { margin-block: .72em; }
-  .chapter-index ol, .chapter-index ol.seven-links { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px 3px; padding-bottom: 0; }
-  .chapter-index li:nth-child(even) { transform: none; }
-  .chapter-index li:nth-child(3n)::after { display: none; }
-  .chapter-index li:not(:last-child)::after { transform: none; top: 19px; }
-  .chapter-index a span { width: 37px; height: 37px; }
-  .chapter-index a { font-size: 12px; }
   .lab-body, .explanation-grid, .demo-split { grid-template-columns: minmax(0,1fr); }
   .graph { padding: 7px 5px 10px; }
   .controls { border-left: 0; border-top: 1px solid var(--line); }
@@ -491,5 +446,4 @@ h1, h2, h3, p { margin: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .chapter-index a span, .primary-button, .secondary-button { transition: background-color .16s, color .16s, border-color .16s; }
 }

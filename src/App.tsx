@@ -3,6 +3,7 @@ import { course, courseTopics, depthLabels, practiceAnchor, topicDepth, type Cha
 import { chapters, topicQuestions } from './chapters/chapters.ts'
 import { Formula } from './Formula.tsx'
 import { Practice, TopicPractice } from './Practice.tsx'
+import { CourseMap } from './CourseMap.tsx'
 import { Home } from './Home.tsx'
 import { Review } from './Review.tsx'
 import { chapterPath, chapterReferencePath, homePath, referencePath, resolveRoute, reviewPath, siteName, topicPath } from './site.ts'
@@ -62,7 +63,7 @@ function SiteHeader({ chapterId, legacy = false }: { chapterId?: ChapterId; lega
       <div className="topbar">
         <a className="brand" href={homePath} aria-label={siteName + '首页'}><span className="brand-icon" aria-hidden="true">λ</span><span>{siteName}</span></a>
         <nav aria-label="学习导航">
-          <a href={chapterId ? chapterPath(chapterId) + '#chapter-index' : homePath + '#course-map'}>学习路线</a>
+          <a href={legacy ? '#chapter-index' : chapterId ? chapterPath(chapterId) + '#chapter-index' : homePath + '#course-map'}>学习路线</a>
           {chapterId && <a href={legacy ? '#experiment' : chapterPath(chapterId, '#experiment')}>互动实验</a>}
           <a href={legacy ? '#formula-reference' : chapterId ? chapterReferencePath(chapterId) : referencePath}>工具速查</a>
           <a href={reviewPath}>错题与复习</a>
@@ -99,7 +100,7 @@ function ChapterPage({ chapterId, legacy = false }: { chapterId: ChapterId; lega
   const { Content } = chapter
   const previous = course.chapters[currentIndex - 1]
   const next = course.chapters[currentIndex + 1]
-  const chapterLinks = [...chapter.topics, { id: 'practice', title: '章末训练' }]
+  const study = useStudyProgress()
   usePageTitle(title, chapter.description)
 
   return <>
@@ -125,20 +126,15 @@ function ChapterPage({ chapterId, legacy = false }: { chapterId: ChapterId; lega
             </div>
           </div>
         </header>
-        {legacy ? <><nav id="chapter-index" className="chapter-index" aria-label={title + '小节'}>
-          <h2>学习路线</h2>
-          <ol className={chapterLinks.length === 7 ? 'seven-links' : undefined}>
-            {chapterLinks.map(({ id, title }, index) => <li key={id}>
-              <a href={'#' + id}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{title}</a>
-            </li>)}
-          </ol>
-        </nav>
-        <Suspense fallback={<p className="reading" role="status">正在载入课程内容…</p>}>
+        <section id="chapter-index" className="chapter-learning-route" aria-label="本章学习路线">
+          <CourseMap chapterId={chapterId} legacy={legacy} progress={study.progress} />
+        </section>
+        {legacy ? <Suspense fallback={<p className="reading" role="status">正在载入课程内容…</p>}>
           <Content />
           <FormulaReference chapterId={chapterId} />
-          <Practice chapterId={chapterId} topics={chapter.practiceTopics} questions={chapter.questions} examQuestions={chapter.exams} />
+          <Practice chapterId={chapterId} topics={chapter.practiceTopics} questions={chapter.questions} examQuestions={chapter.exams} study={study} />
           <InitialAnchor />
-        </Suspense></> : <ChapterTopics chapterId={chapterId} />}
+        </Suspense> : <InitialAnchor />}
         <footer className="lesson-footer">
           {previous && <a href={chapterPath(previous.id)}><span aria-hidden="true">←</span> 上一章 · {previous.title}</a>}
           <a href="#main">返回章节顶部 <span aria-hidden="true">↑</span></a>
@@ -147,25 +143,6 @@ function ChapterPage({ chapterId, legacy = false }: { chapterId: ChapterId; lega
       </article>
     </main>
   </>
-}
-
-function ChapterTopics({ chapterId }: { chapterId: ChapterId }) {
-  const { progress } = useStudyProgress()
-  const topics = courseTopics.filter((topic) => topic.chapterId === chapterId)
-  return <nav id="chapter-index" className="reading" aria-labelledby="chapter-topics-title">
-    <h2 id="chapter-topics-title">本章小节</h2>
-    <ol className="topic-list">
-      {topics.map((topic) => {
-        const questions = topicQuestions(topic)
-        return <li key={topic.id}><a href={topicPath(chapterId, topic.id)}>
-          <span>{topic.number} · {topic.title}</span>
-          <small>{depthLabels[topicDepth(topic)]} · 已答 {questions.filter(({ id }) => progress[id]).length} / {questions.length}</small>
-        </a></li>
-      })}
-    </ol>
-    <a className="practice-link" href={chapterReferencePath(chapterId)}>本章工具速查 <span aria-hidden="true">→</span></a>
-    <InitialAnchor />
-  </nav>
 }
 
 function TopicPage({ topic }: { topic: CourseTopic }) {

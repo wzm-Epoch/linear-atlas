@@ -108,13 +108,14 @@ export function TopicPractice({ topicId, questions }: { topicId: string; questio
   </section>
 }
 
-export function Practice({ chapterId, topics, questions, examQuestions }: {
+export function Practice({ chapterId, topics, questions, examQuestions, study }: {
   chapterId: Question['chapterId']
   topics: readonly { id: string; title: string }[]
   questions: readonly Question[]
   examQuestions: readonly PastExamQuestion[]
+  study: Pick<ReturnType<typeof useStudyProgress>, 'progress' | 'storageFailed' | 'submit'>
 }) {
-  const { progress, storageFailed, submit } = useStudyProgress()
+  const { progress, storageFailed, submit } = study
   const [topicFilter, setTopicFilter] = useState('')
   const [typeFilter, setTypeFilter] = useState('')
   const [yearFilter, setYearFilter] = useState('')
