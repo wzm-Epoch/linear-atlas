@@ -17,13 +17,21 @@ export function useStudyProgress() {
   const [storageFailed, setStorageFailed] = useState(false)
 
   useEffect(() => {
-    function sync(event: StorageEvent) {
-      if (event.key === null || event.key.startsWith('linear-algebra:')) {
-        setProgress({ ...readBrowserProgress(), ...pending.current })
-      }
+    function refresh() {
+      setProgress({ ...readBrowserProgress(), ...pending.current })
     }
+    function sync(event: StorageEvent) {
+      if (event.key === null || event.key.startsWith('linear-algebra:')) refresh()
+    }
+    function restore(event: PageTransitionEvent) {
+      if (event.persisted) refresh()
+    }
+    window.addEventListener('pageshow', restore)
     window.addEventListener('storage', sync)
-    return () => window.removeEventListener('storage', sync)
+    return () => {
+      window.removeEventListener('pageshow', restore)
+      window.removeEventListener('storage', sync)
+    }
   }, [])
 
   function write(question: Question, record: StudyRecord) {

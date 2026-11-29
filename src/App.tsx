@@ -29,7 +29,7 @@ export function App() {
   }, [])
   const route = resolveRoute(window.location.pathname, window.location.search, fragment)
   switch (route.page) {
-    case 'home': return <Home />
+    case 'home': return <><Home /><InitialAnchor /></>
     case 'review': return <UtilityPage title="错题与复习"><Review /></UtilityPage>
     case 'reference': return <UtilityPage title="工具速查">
       <Suspense fallback={<p className="reading" role="status">正在载入工具速查…</p>}>

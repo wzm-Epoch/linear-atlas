@@ -1,21 +1,11 @@
 import { useEffect } from 'react'
 import { allQuestions, chapters } from './chapters/chapters.ts'
-import { course, type ChapterId } from './content/curriculum.ts'
-import { Formula } from './Formula.tsx'
+import { course } from './content/curriculum.ts'
+import { CourseMap } from './CourseMap.tsx'
 import { chapterPath, homePath, referencePath, reviewPath, siteName, siteNameEnglish } from './site.ts'
 import { studyQueue } from './study-progress.ts'
 import { useStudyProgress } from './use-study-progress.ts'
 import './home.css'
-
-const tex = String.raw
-const courseCards = {
-  determinants: { symbol: tex`\det A`, summary: '面积、定向与按行列展开', tone: 'fern' },
-  matrices: { symbol: tex`AB`, summary: '矩阵复合、求逆与分块', tone: 'stone' },
-  vectors: { symbol: tex`u+v`, summary: '线性相关、基与坐标变换', tone: 'moss' },
-  'linear-systems': { symbol: tex`Ax=b`, summary: '消元、秩判据与通解', tone: 'moss' },
-  eigenvalues: { symbol: tex`Av=\lambda v`, summary: '特征方向与相似对角化', tone: 'fern' },
-  'quadratic-forms': { symbol: tex`x^\mathsf{T}Ax`, summary: '标准形、惯性与正定判据', tone: 'stone' },
-} satisfies Record<ChapterId, { symbol: string; summary: string; tone: string }>
 
 const questionCount = course.chapters.reduce((count, { id }) => count + chapters[id].questions.length, 0)
 const verifiedExamCount = course.chapters.reduce((count, { id }) => count + chapters[id].exams.length, 0)
@@ -66,21 +56,9 @@ export function Home() {
       <section id="course-map" className="home-section" aria-labelledby="course-map-title">
         <div className="home-section-heading">
           <h2 id="course-map-title">课程地图</h2>
-          <p>从行列式起步，或直接复习你需要的章节。</p>
+          <p>选择一章，沿路线学习或跳到想复习的小节。</p>
         </div>
-        <ol className="home-course-grid">
-          {course.chapters.map(({ id, title }, index) => {
-            const { summary, symbol, tone } = courseCards[id]
-            return <li key={id}>
-              <a className="home-course-card" href={chapterPath(id)} data-tone={tone}>
-                <span className="home-course-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                <div className="home-course-symbol" aria-hidden="true"><Formula tex={symbol} /></div>
-                <div className="home-course-caption"><h3>{title}</h3><p>{summary}</p></div>
-                <span className="home-course-arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
-          })}
-        </ol>
+        <CourseMap progress={progress} />
       </section>
 
       <section id="hands-on" className="home-section" aria-labelledby="hands-on-title">
