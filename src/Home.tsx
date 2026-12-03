@@ -34,15 +34,15 @@ export function Home() {
 
     <main id="home-main" className="home-container" tabIndex={-1}>
       <section className="home-hero" aria-labelledby="home-title">
-        <img className="home-hero-art" src={homePath + 'linear-atlas-hero.webp'} alt="" width="1536" height="1024" fetchPriority="high" />
+        <img className="home-hero-art" src={homePath + 'linear-atlas-hero.webp'} alt="两个相交的坐标平面与经过交点的直线" width="1536" height="1024" fetchPriority="high" />
         <div className="home-hero-shade" aria-hidden="true" />
         <div className="home-hero-copy">
           <p className="home-hero-kicker">考研数学一</p>
           <h1 id="home-title">看见<span>线性代数</span></h1>
-          <p className="home-hero-intro">从行列式到二次型，在二维与三维实验里理解公式，再用原创练习和考研真题检验。</p>
+          <p className="home-hero-intro">从行列式到二次型，用二维和三维实验理解公式，再做原创练习和真题改写。</p>
           <div className="home-hero-actions">
             <a className="home-button" href={chapterPath('determinants')}>从行列式开始 <span aria-hidden="true">→</span></a>
-            <a className="home-hero-link" href="#course-map">浏览课程地图 <span aria-hidden="true">↓</span></a>
+            <a className="home-hero-link" href="#course-map">查看课程地图 <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </section>
@@ -56,7 +56,6 @@ export function Home() {
       <section id="course-map" className="home-section" aria-labelledby="course-map-title">
         <div className="home-section-heading">
           <h2 id="course-map-title">课程地图</h2>
-          <p>选择一章，沿路线学习或跳到想复习的小节。</p>
         </div>
         <CourseMap progress={progress} />
       </section>
@@ -64,7 +63,6 @@ export function Home() {
       <section id="hands-on" className="home-section" aria-labelledby="hands-on-title">
         <div className="home-section-heading">
           <h2 id="hands-on-title">动手做实验</h2>
-          <p>切换输入，观察公式里的结论如何出现在图上。</p>
         </div>
         <div className="home-lab-grid">
           <a className="home-lab-card home-lab-plane" href={chapterPath('matrices', '#experiment')}>

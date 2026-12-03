@@ -39,18 +39,17 @@ function StopLink({ stop, next, finish }: { stop: Stop; next: boolean; finish: b
   const { href, number, title, detail, done, total } = stop
   const complete = done === total
   return <a className="route-stop-link" href={href}
-    aria-label={title + '，已答 ' + done + ' 道，共 ' + total + ' 道'}>
-    <span className="route-stop-number" aria-hidden="true">{complete ? '✓' : finish ? '◎' : number}</span>
+    aria-label={title + '，已答 ' + done + ' 道，共 ' + total + ' 道' + (next ? '，下一站' : '')}>
+    <span className="route-stop-number" aria-hidden="true">{complete ? '✓' : finish ? '练' : number}</span>
     <span className="route-stop-copy">
       <strong>{title}</strong>
-      <small>{detail}</small>
+      <small>{detail}{next && <><span aria-hidden="true"> · </span><span className="route-next-label">下一站</span></>}</small>
     </span>
     <span className="route-stop-progress" aria-hidden="true">
-      <span className="route-stop-meter"><i style={{ width: (total ? done / total * 100 : 0) + '%' }} /></span>
-      <span>{done}<small>/{total}</small></span>
+      {done > 0 && <span className="route-stop-meter"><i style={{ width: (done / total * 100) + '%' }} /></span>}
+      <span>{done}/{total}</span>
     </span>
-    {next && <span className="route-next-label">下一站</span>}
-    <span className="route-stop-arrow" aria-hidden="true">↗</span>
+    <span className="route-stop-arrow" aria-hidden="true">→</span>
   </a>
 }
 
@@ -120,7 +119,7 @@ export function CourseMap({ progress, chapterId, legacy = false }: {
     </nav>}
     <div className="route-banner">
       <div className="route-banner-copy">
-        <p className="route-banner-chapter">{chapter.number}</p>
+          {!chapterId && <p className="route-banner-chapter">{chapter.number}</p>}
         <Heading>{chapterId ? '本章学习路线' : title}</Heading>
         <p className="route-banner-tally">{topicCount} 个知识点 <span aria-hidden="true">·</span> 原创题已答 {originalDone}/{chapter.questions.length}</p>
       </div>
